@@ -8,17 +8,20 @@ on:
 permissions:
   contents: read
   packages: write
-
-- name: Set up QEMU
-  uses: docker/setup-qemu-action@v3
-- name: Set up Docker Buildx
-  uses: docker/setup-buildx-action@v3
-- name: Build and push Docker image
-  uses: docker/build-push-action@v6
-  with:
-    context: .
-    push: true
-    platforms: linux/amd64,linux/arm64
-    tags: |
-      ghcr.io/mmuthu02/skills-publish-docker-images/stackoverflown:main
-      ghcr.io/mmuthu02/skills-publish-docker-images/stackoverflown:${{ github.sha }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@v3
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v6
+      with:
+        context: .
+        push: true
+        platforms: linux/amd64,linux/arm64
+        tags: |
+          ghcr.io/mmuthu02/skills-publish-docker-images/stackoverflown:main
+          ghcr.io/mmuthu02/skills-publish-docker-images/stackoverflown:${{ github.sha }}
